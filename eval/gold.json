@@ -1,0 +1,46 @@
+{
+  "document": "public/sample.md",
+  "title": "RAG primer (eval)",
+  "chunking": { "chunkTokens": 300, "overlapRatio": 0.15 },
+  "note": "The sample is ~3.4k tokens, so eval uses 300-token chunks to get ~12 chunks; with the production default (1000 tokens) it would be only ~4, which makes precision@k meaningless.",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "What overlap percentage is typical when chunking, and why is overlap used?",
+      "goldAnswer": "10 to 15 percent of the chunk length; it prevents an answer from being cut in half at a chunk boundary.",
+      "evidence": ["10 to 15 percent of the chunk length"],
+      "answerKeywords": ["10", "boundar"]
+    },
+    {
+      "id": "q2",
+      "question": "What is the difference between a bi-encoder and a cross-encoder?",
+      "goldAnswer": "A bi-encoder encodes query and chunk independently (cheap, precomputable); a cross-encoder reads them jointly and scores relevance (accurate but slower).",
+      "evidence": ["A cross-encoder reranker reads the query and one candidate chunk jointly", "Embedding search uses a bi-encoder"],
+      "answerKeywords": ["independent|separate", "joint|together"]
+    },
+    {
+      "id": "q3",
+      "question": "What does the lambda parameter in MMR control?",
+      "goldAnswer": "The balance between relevance (1.0) and diversity (0.0).",
+      "evidence": ["A lambda parameter controls the balance"],
+      "answerKeywords": ["relevance", "diversity"]
+    },
+    {
+      "id": "q4",
+      "question": "What happens to a citation number that does not correspond to a supplied passage?",
+      "goldAnswer": "Post-processing removes it so the interface never shows a citation that points nowhere.",
+      "evidence": ["any number that does not correspond to a supplied passage is removed"],
+      "answerKeywords": ["remov"]
+    },
+    {
+      "id": "q5",
+      "question": "What is HNSW and what is it used for?",
+      "goldAnswer": "A layered graph index for approximate nearest neighbour search in vector databases.",
+      "evidence": ["HNSW, a layered graph"],
+      "answerKeywords": ["graph", "neighbo"]
+    }
+  ],
+  "negative": [
+    { "id": "n1", "question": "Who won the 2018 FIFA World Cup?" }
+  ]
+}

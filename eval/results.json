@@ -1,0 +1,76 @@
+{
+  "summary": {
+    "questions": 5,
+    "recall@k": "5/5",
+    "mean precision@k": 0.65,
+    "MRR": 1,
+    "answer success": "5/5",
+    "citation correct": "5/5",
+    "no-answer handled": "1/1"
+  },
+  "rows": [
+    {
+      "id": "q1",
+      "question": "What overlap percentage is typical when chunking, and why is overlap used?",
+      "recallAtK": true,
+      "precisionAtK": 0.25,
+      "firstRelevantRank": 1,
+      "answerOk": true,
+      "citationOk": true,
+      "totalMs": 3096,
+      "answer": "Typical overlap is about 10 to 15 percent of the chunk length. Overlap is used so that if a key sentence straddles a chunk boundary, at least one of the overlapping chunks still contains the whole sentence, preventing answers from being cut in half[1]."
+    },
+    {
+      "id": "q2",
+      "question": "What is the difference between a bi-encoder and a cross-encoder?",
+      "recallAtK": true,
+      "precisionAtK": 0.5,
+      "firstRelevantRank": 1,
+      "answerOk": true,
+      "citationOk": true,
+      "totalMs": 3339,
+      "answer": "A bi‑encoder encodes the query and each candidate chunk separately, allowing chunk vectors to be pre‑computed and compared cheaply, but it can miss subtle relevance because the model never sees the pair together[1].  \nA cross‑encoder processes the query and a candidate chunk jointly, producing a more accurate relevance score, though it is slower since each pair requires a full model pass[1]."
+    },
+    {
+      "id": "q3",
+      "question": "What does the lambda parameter in MMR control?",
+      "recallAtK": true,
+      "precisionAtK": 1,
+      "firstRelevantRank": 1,
+      "answerOk": true,
+      "citationOk": true,
+      "totalMs": 44373,
+      "answer": "The lambda parameter determines how much weight is given to pure relevance versus diversity when scoring candidates—higher values favor relevance, lower values favor diversity[1]."
+    },
+    {
+      "id": "q4",
+      "question": "What happens to a citation number that does not correspond to a supplied passage?",
+      "recallAtK": true,
+      "precisionAtK": 0.5,
+      "firstRelevantRank": 1,
+      "answerOk": true,
+      "citationOk": true,
+      "totalMs": 3973,
+      "answer": "The system removes any citation number that does not correspond to a supplied passage, so such markers never appear in the final output[1]"
+    },
+    {
+      "id": "q5",
+      "question": "What is HNSW and what is it used for?",
+      "recallAtK": true,
+      "precisionAtK": 1,
+      "firstRelevantRank": 1,
+      "answerOk": true,
+      "citationOk": true,
+      "totalMs": 2657,
+      "answer": "HNSW (Hierarchical Navigable Small World) is a layered graph index that enables fast approximate nearest‑neighbour searches in vector databases, walking from coarse to fine layers to retrieve close vectors in milliseconds with only a slight loss in recall compared to exhaustive scanning[1]."
+    }
+  ],
+  "negative": [
+    {
+      "id": "n1",
+      "question": "Who won the 2018 FIFA World Cup?",
+      "declined": true,
+      "reason": "llm_declined"
+    }
+  ]
+}

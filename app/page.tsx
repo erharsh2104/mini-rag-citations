@@ -216,13 +216,13 @@ export default function Home() {
           <div className="card">
             <h2>1 · Add text</h2>
             <label className="field" htmlFor="title">Title</label>
-            <input id="title" type="text" value={title} maxLength={120} placeholder="e.g. Company handbook" onChange={(e) => setTitle(e.target.value)} />
+            <input id="title" name="title" type="text" value={title} maxLength={120} placeholder="e.g. Company handbook" onChange={(e) => setTitle(e.target.value)} />
             <div className="gap" />
             <label className="field" htmlFor="text">Text <span className="hint">(Markdown headings become citation sections)</span></label>
-            <textarea id="text" value={text} placeholder="Paste text here, or upload a .txt / .md file…" onChange={(e) => setText(e.target.value)} />
+            <textarea id="text" name="text" value={text} placeholder="Paste text here, or upload a .txt / .md file…" onChange={(e) => setText(e.target.value)} />
             <div className="row space gap">
               <div className="row">
-                <input ref={fileRef} type="file" accept=".txt,.md,.markdown,text/plain,text/markdown" onChange={onFile} hidden />
+                <input ref={fileRef} id="file" name="file" aria-label="Upload a text file" type="file" accept=".txt,.md,.markdown,text/plain,text/markdown" onChange={onFile} hidden />
                 <button onClick={() => fileRef.current?.click()}>Upload file</button>
                 <button className="link" onClick={loadSample}>Load sample</button>
               </div>
@@ -261,7 +261,7 @@ export default function Home() {
           <div className="card">
             <h2>2 · Ask</h2>
             <form className="ask" onSubmit={(e) => { e.preventDefault(); void ask(); }}>
-              <input type="text" value={query} maxLength={1000} placeholder="Ask something about your text…" onChange={(e) => setQuery(e.target.value)} aria-label="Question" />
+              <input id="question" name="question" type="text" value={query} maxLength={1000} placeholder="Ask something about your text…" onChange={(e) => setQuery(e.target.value)} aria-label="Question" />
               <button className="primary" type="submit" disabled={asking || !query.trim() || !namespace}>
                 {asking && <span className="spinner" />}
                 {asking ? "Thinking…" : "Ask"}

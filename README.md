@@ -2,9 +2,9 @@
 
 Paste (or upload) text, ask a question, and get an answer grounded in that text with **inline citations** `[1] [2]` that map to the exact source chunks shown below the answer. Retrieval runs on a **cloud-hosted vector DB**, is diversified with **MMR**, then **reranked** by a cross-encoder before an LLM writes the answer.
 
-- **Live URL:** `<add your Vercel URL here>`
-- **Resume:** `<add resume link here>`
-- **Author:** `<your name>`
+- **Live URL:** https://mini-rag-citations.vercel.app/
+- **Resume:** https://drive.google.com/file/d/1A2riMWuFKnF-w6N1IbIJSqcTFIwlJxHD/view?usp=sharing
+- **Author:** Harsh Tripathi ([@erharsh2104](https://github.com/erharsh2104))
 
 ## Architecture
 

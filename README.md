@@ -11,25 +11,25 @@ Paste (or upload) text, ask a question, and get an answer grounded in that text 
 ```mermaid
 flowchart LR
   subgraph Browser["Browser (Next.js UI)"]
-    A[Paste / upload text] --> B[POST /api/ingest]
-    Q[Question box] --> C[POST /api/query]
-    R[Answer + citations + timing/cost]
+    A["Paste / upload text"] --> B["POST /api/ingest"]
+    Q["Question box"] --> C["POST /api/query"]
+    R["Answer + citations + timing/cost"]
   end
 
   subgraph Server["Next.js route handlers (keys live here only)"]
-    B --> CH[Chunker<br/>1000 tok · 12% overlap<br/>heading-aware]
-    CH --> E1[Cohere embed v4<br/>search_document]
-    E1 --> UP[(Qdrant Cloud<br/>mini_rag · 1024-d · cosine)]
+    B --> CH["Chunker<br/>1000 tok, 12% overlap<br/>heading-aware"]
+    CH --> E1["Cohere embed v4<br/>search_document"]
+    E1 --> UP[("Qdrant Cloud<br/>mini_rag, 1024-d, cosine")]
 
-    C --> E2[Cohere embed v4<br/>search_query]
-    E2 --> S[Top-20 vector search<br/>namespace filter]
+    C --> E2["Cohere embed v4<br/>search_query"]
+    E2 --> S["Top-20 vector search<br/>namespace filter"]
     UP --> S
-    S --> M[MMR λ=0.6 → 10]
-    M --> RR[Cohere rerank v3.5 → top 5]
-    RR --> G{score ≥ 0.1?}
-    G -- no --> NA[No-answer, no LLM call]
-    G -- yes --> L[Groq · gpt-oss-120b<br/>grounded prompt]
-    L --> V[Validate [n] citations]
+    S --> M["MMR lambda 0.6, keep 10"]
+    M --> RR["Cohere rerank v3.5, keep top 5"]
+    RR --> G{"best score >= 0.1?"}
+    G -- no --> NA["No-answer, no LLM call"]
+    G -- yes --> L["Groq gpt-oss-120b<br/>grounded prompt"]
+    L --> V["Validate [n] citations"]
   end
   V --> R
   NA --> R
